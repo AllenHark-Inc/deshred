@@ -1,0 +1,73 @@
+[package]
+name = "allenhark-deshred"
+version = "0.1.0"
+edition = "2021"
+description = "Raw Solana shreds to Jito ShredStream-compatible entry batches: Merkle shred parsing, Reed-Solomon recovery and batch assembly, as a library and a binary"
+license = "Apache-2.0"
+repository = "https://github.com/AllenHark-Inc/deshred"
+readme = "README.md"
+keywords = ["solana", "shreds", "shredstream", "jito", "turbine"]
+categories = ["cryptography::cryptocurrencies", "network-programming", "parser-implementations"]
+exclude = ["tools/", "fixtures/mainnet_v1_tx.b64"]
+
+[lib]
+name = "deshred"
+path = "src/lib.rs"
+
+[[bin]]
+name = "deshred"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli", "decode"]
+# Walk entry batches transaction by transaction (pulls in solana-transaction 4.x).
+decode = ["dep:solana-message", "dep:solana-transaction", "dep:wincode"]
+# The `deshred` binary: UDP in, Jito-compatible gRPC / JSON lines / UDP out.
+cli = [
+    "dep:tokio",
+    "dep:tokio-stream",
+    "dep:tonic",
+    "dep:tonic-prost",
+    "dep:prost",
+    "dep:clap",
+    "dep:socket2",
+    "dep:tracing",
+    "dep:tracing-subscriber",
+    "dep:serde_json",
+    "dep:anyhow",
+]
+
+[dependencies]
+reed-solomon-erasure = { version = "6.0", default-features = false }
+
+solana-message = { version = "4.6", features = ["wincode"], optional = true }
+solana-transaction = { version = "4.3", features = ["wincode"], optional = true }
+wincode = { version = "0.6", optional = true }
+
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "signal", "time"], optional = true }
+tokio-stream = { version = "0.1", features = ["sync"], optional = true }
+tonic = { version = "0.14", optional = true }
+tonic-prost = { version = "0.14", optional = true }
+prost = { version = "0.14", optional = true }
+clap = { version = "4", features = ["derive", "env"], optional = true }
+socket2 = { version = "0.6", optional = true }
+tracing = { version = "0.1", optional = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"], optional = true }
+serde_json = { version = "1", optional = true }
+anyhow = { version = "1", optional = true }
+
+[dev-dependencies]
+solana-entry = { version = "~4.3", features = ["agave-unstable-api"] }
+solana-sdk = "4"
+solana-transaction = { version = "4.3", features = ["wincode", "verify"] }
+base64 = "0.22"
+bs58 = "0.5"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[[example]]
+name = "subscribe"
+required-features = ["cli", "decode"]

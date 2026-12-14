@@ -1,0 +1,15 @@
+# Regenerates src/generated/shredstream.rs from proto/shredstream.proto.
+# The output is committed so building `deshred` needs no protoc.
+#
+# Run (from the repo root, needs protoc on PATH):
+#   cargo run --manifest-path tools/gen-proto/Cargo.toml
+[package]
+name = "gen-proto"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+tonic-prost-build = "0.14"

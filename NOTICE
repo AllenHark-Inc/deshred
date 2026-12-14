@@ -1,0 +1,16 @@
+allenhark-deshred
+Copyright 2026 AllenHark
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The shred wire layout it parses (header offsets, payload sizes, variant bytes,
+flags and the erasure-shard layout) is documented from the Agave validator,
+https://github.com/anza-xyz/agave (ledger/src/shred.rs), Apache License 2.0.
+No Agave source code is included.
+
+proto/shredstream.proto is wire-compatible with shredstream.proto in
+https://github.com/jito-labs/mev-protos, Apache License 2.0.
+
+fixtures/mainnet_v1_tx.b64 is a public Solana mainnet transaction, as returned
+by the public getTransaction RPC method. The other fixtures are synthetic and
+are produced by tools/v1-fixture-gen.

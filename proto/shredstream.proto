@@ -1,0 +1,21 @@
+// The subset of Jito's ShredStream proxy API that `deshred` serves.
+//
+// Wire-compatible with `shredstream.proto` in jito-labs/mev-protos
+// (Apache-2.0): same package, service, method, message names and field
+// numbers, so existing ShredStream clients connect unchanged.
+syntax = "proto3";
+
+package shredstream;
+
+service ShredstreamProxy {
+  rpc SubscribeEntries(SubscribeEntriesRequest) returns (stream Entry);
+}
+
+message SubscribeEntriesRequest {}
+
+message Entry {
+  // The slot the entries belong to.
+  uint64 slot = 1;
+  // Serialized `Vec<solana_entry::entry::Entry>` (bincode / wincode wire format).
+  bytes entries = 2;
+}
