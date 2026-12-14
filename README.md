@@ -1,5 +1,8 @@
 # deshred
 
+[![crates.io](https://img.shields.io/crates/v/allenhark-deshred.svg)](https://crates.io/crates/allenhark-deshred)
+[![docs.rs](https://docs.rs/allenhark-deshred/badge.svg)](https://docs.rs/allenhark-deshred)
+
 Turn raw Solana shreds into entry batches, in the same shape a
 [Jito ShredStream](https://github.com/jito-labs/shredstream-proxy) proxy
 serves them.
@@ -27,6 +30,8 @@ unless you enable `decode`.
 ## Install
 
 ```sh
+cargo install allenhark-deshred
+# or the latest main:
 cargo install --git https://github.com/AllenHark-Inc/deshred allenhark-deshred
 ```
 
